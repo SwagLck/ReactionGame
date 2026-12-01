@@ -1,11 +1,12 @@
 export default function Square({ isLit, onClick, isWrong }) {
-  let className = 'square';
-  if (isLit) className='square-lit';
-  if (isWrong) className='square-wrong';
+  let state = 'bg-tile hover:bg-tile-hover';
+  if (isLit) state = 'bg-game-target';
+  if (isWrong) state = 'bg-game-miss';
 
   return (
-    <button className={className}
-    onClick={onClick}
+    <button
+       onClick={onClick}
+       className={'size-13 cursor-pointer rounded-md border border-border-subtle ' + state}
     />
   );
 }

@@ -12,7 +12,7 @@ import GameStats from '../components/GameStats/GameStats';
 import Leaderboard from '../components/Leaderboard/Leaderboard';
 import NamePopup from '../components/NamePopup/NamePopup';
 import Board from '../components/Board/Board';
-
+import Background from '../components/Background/Background';
 
 
 export default function GamePage(){
@@ -92,36 +92,42 @@ function handleSubmit(name) {
 
   return (
     <>
-    <Leaderboard entries={leaderboard} />
-    
-    <Countdown value={countdown} />
+    <Background />
+    <main className="flex min-h-screen items-center justify-center gap-18 p-6">
+      <aside className="flex w-95 flex-col gap-4">
+        <Leaderboard entries={leaderboard} />
+      </aside>
 
-    <GameStats
-      score={score}
-      maxClicks={MAX_CLICKS}
-      lastTime={lastTime}
-      elapsed={elapsed}
-      isRunning={isRunning}
-      gameOver={gameOver}
-      average={average}
-    />
-
-    {gameOver && !submitted && (
-      <NamePopup average={average} onSubmit={handleSubmit} />
-    )}
-
-    {!started && countdown === null && (
-      <Button onClick={handleStart}>Start</Button>
-    )}
-
-    <Button onClick={handleRestart}>Restart</Button>
-
-    <Board
+      <Board
       litIndex={litIndex}
       wrongIndex={wrongIndex}
       onSquareClick={handleClick}
-    />
-     
+      />
+
+      <aside className="flex w-95 flex-col gap-4">
+        <Countdown value={countdown} />
+
+        <GameStats
+          score={score}
+          maxClicks={MAX_CLICKS}
+          lastTime={lastTime}
+          elapsed={elapsed}
+          isRunning={isRunning}
+          gameOver={gameOver}
+          average={average}
+        />
+
+
+        {!started && countdown === null && (
+        <Button onClick={handleStart}>Start</Button>
+        )}
+
+        <Button onClick={handleRestart}>Restart</Button>
+      </aside>
+    </main>
+    {gameOver && !submitted && (
+      <NamePopup average={average} onSubmit={handleSubmit} />
+    )}
     </>
   );
 }
