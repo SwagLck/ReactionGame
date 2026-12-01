@@ -1,0 +1,127 @@
+import { useState } from 'react';
+
+import { TOTAL, MAX_CLICKS, PENALTY } from '../helpers/constants';
+import { pickNewTile } from '../helpers/pickNewTile';
+import { calculateAverage } from '../helpers/calculateAverage';
+import { useGameTimer } from '../hooks/UseGameTimer';
+import { useCountdown } from '../hooks/useCountdown';
+
+import Button from '../components/Buttons/Button';
+import Countdown from '../components/Countdown/Countdown';
+import GameStats from '../components/GameStats/GameStats';
+import Leaderboard from '../components/Leaderboard/Leaderboard';
+import NamePopup from '../components/NamePopup/NamePopup';
+import Board from '../components/Board/Board';
+
+
+
+export default function GamePage(){
+const [activeIndex, setActiveIndex] = useState(Math.floor(Math.random() * TOTAL));
+const [score, setScore] = useState(0);
+const [times, setTimes] = useState([]);
+const [leaderboard, setLeaderboard] = useState([]);
+const [submitted, setSubmitted] = useState(false);
+const [wrongIndex, setWrongIndex] = useState(null);
+const [started, setStarted] = useState(false);
+
+
+const gameOver = score >= MAX_CLICKS;
+const isRunning = started && !gameOver;
+const average = calculateAverage(times);
+const lastTime = times.length > 0 ? times[times.length - 1] : null;
+const litIndex = started && !gameOver ? activeIndex : null;
+
+//custom hookai
+const { elapsed, resetTimer, addPenalty, getReaction } = useGameTimer(isRunning);
+const { countdown, startCountdown, cancelCountdown } = useCountdown(beginGame);
+
+
+
+function addToLeaderboard(name, average){
+  const updated = [...leaderboard, {name, average}]
+  .sort((a, b) => a.average - b.average)
+  .slice(0, 3);
+  setLeaderboard(updated);
+}
+
+function handleStart(){
+  startCountdown();
+}
+
+function handleRestart(){
+  setScore(0);
+  setTimes([]);
+  setSubmitted(false);
+  setStarted(false);
+  cancelCountdown();
+}
+
+function beginGame() {
+  setStarted(true);
+  setActiveIndex(Math.floor(Math.random() * TOTAL));
+  resetTimer();
+}
+
+function flashWrong(i) {
+  setWrongIndex(i);
+  setTimeout(() => setWrongIndex(null), 200);
+}
+
+function handleClick(i){
+  if (!started || gameOver) return;
+  
+  if (i !== activeIndex) {
+    addPenalty(PENALTY);
+    flashWrong(i);
+    return;
+  }
+
+  const reaction = getReaction();
+  setTimes([...times, reaction]);
+  setScore(score + 1);
+  setActiveIndex(pickNewTile(activeIndex));
+  resetTimer();
+}
+
+
+function handleSubmit(name) {
+  addToLeaderboard(name, average);
+  setSubmitted(true);
+}
+
+
+  return (
+    <>
+    <Leaderboard entries={leaderboard} />
+    
+    <Countdown value={countdown} />
+
+    <GameStats
+      score={score}
+      maxClicks={MAX_CLICKS}
+      lastTime={lastTime}
+      elapsed={elapsed}
+      isRunning={isRunning}
+      gameOver={gameOver}
+      average={average}
+    />
+
+    {gameOver && !submitted && (
+      <NamePopup average={average} onSubmit={handleSubmit} />
+    )}
+
+    {!started && countdown === null && (
+      <Button onClick={handleStart}>Start</Button>
+    )}
+
+    <Button onClick={handleRestart}>Restart</Button>
+
+    <Board
+      litIndex={litIndex}
+      wrongIndex={wrongIndex}
+      onSquareClick={handleClick}
+    />
+     
+    </>
+  );
+}
