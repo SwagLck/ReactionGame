@@ -8,7 +8,7 @@ export default function AverageCard ({ average }) {
             <Label>Vidurkis</Label>
             <div className="mt-3">
                 <Stat
-                    value={average ?? '-'}
+                    value={average ?? '---'}
                     valueClassName="text-5xl text-text-primary"
                     unitClassName="text-lg"
                 />

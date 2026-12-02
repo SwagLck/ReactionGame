@@ -117,11 +117,14 @@ function handlePlayAgain(){
         <AverageCard average={times.length > 0 ? average : null} />
       </aside>
 
-      <Board
-      litIndex={litIndex}
-      wrongIndex={wrongIndex}
-      onSquareClick={handleClick}
-      />
+      <div className="relative">
+        <Board
+        litIndex={litIndex}
+        wrongIndex={wrongIndex}
+        onSquareClick={handleClick}
+        />
+        <Countdown value={countdown} />
+      </div>
 
       <aside className="flex w-95 flex-col gap-4">
         <HowToPlayCard maxClicks={MAX_CLICKS} penalty={PENALTY} />
@@ -129,7 +132,6 @@ function handlePlayAgain(){
         <Leaderboard entries={leaderboard} />
 
         
-        <Countdown value={countdown} />
 
         <GameStats
           score={score}
