@@ -5,6 +5,7 @@ import { pickNewTile } from '../helpers/pickNewTile';
 import { calculateAverage } from '../helpers/calculateAverage';
 import { useGameTimer } from '../hooks/UseGameTimer';
 import { useCountdown } from '../hooks/useCountdown';
+import { calculateDelta } from '../helpers/calculateDelta';
 
 import Button from '../components/Buttons/Button';
 import Countdown from '../components/Countdown/Countdown';
@@ -13,6 +14,7 @@ import Leaderboard from '../components/Leaderboard/Leaderboard';
 import NamePopup from '../components/NamePopup/NamePopup';
 import Board from '../components/Board/Board';
 import Background from '../components/Background/Background';
+import LastTimeCard from '../components/LastTimeCard/LastTimeCard';
 
 
 export default function GamePage(){
@@ -30,6 +32,7 @@ const isRunning = started && !gameOver;
 const average = calculateAverage(times);
 const lastTime = times.length > 0 ? times[times.length - 1] : null;
 const litIndex = started && !gameOver ? activeIndex : null;
+const delta = calculateDelta(times);
 
 //custom hookai
 const { elapsed, resetTimer, addPenalty, getReaction } = useGameTimer(isRunning);
@@ -89,12 +92,18 @@ function handleSubmit(name) {
   setSubmitted(true);
 }
 
+function handlePlayAgain(){
+  handleRestart();
+  startCountdown();
+}
+
 
   return (
     <>
     <Background />
     <main className="flex min-h-screen items-center justify-center gap-18 p-6">
       <aside className="flex w-95 flex-col gap-4">
+        <LastTimeCard lastTime={lastTime} delta={delta}/>
         <Leaderboard entries={leaderboard} />
       </aside>
 
@@ -126,7 +135,14 @@ function handleSubmit(name) {
       </aside>
     </main>
     {gameOver && !submitted && (
-      <NamePopup average={average} onSubmit={handleSubmit} />
+      <NamePopup 
+       average={average}
+       score={score}
+       maxClicks={MAX_CLICKS}
+       onSubmit={handleSubmit}
+       onRestart={handlePlayAgain}
+       onClose={() => setSubmitted(true)}
+       />
     )}
     </>
   );
