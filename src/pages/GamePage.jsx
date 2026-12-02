@@ -15,6 +15,10 @@ import NamePopup from '../components/NamePopup/NamePopup';
 import Board from '../components/Board/Board';
 import Background from '../components/Background/Background';
 import LastTimeCard from '../components/LastTimeCard/LastTimeCard';
+import AverageCard from '../components/AverageCard/AverageCard';
+import Header from '../components/Header/Header';
+import ProgressBar from '../components/ProgressBar/ProgressBar';
+import HowToPlayCard from '../components/HowToPlayCard/HowToPlayCard';
 
 
 export default function GamePage(){
@@ -101,10 +105,16 @@ function handlePlayAgain(){
   return (
     <>
     <Background />
+
+    <div className="flex min-h-screen flex-col">
+      <Header>
+        <ProgressBar score={score} total={MAX_CLICKS} isRunning={isRunning} />
+      </Header>
+
     <main className="flex min-h-screen items-center justify-center gap-18 p-6">
       <aside className="flex w-95 flex-col gap-4">
         <LastTimeCard lastTime={lastTime} delta={delta}/>
-        <Leaderboard entries={leaderboard} />
+        <AverageCard average={times.length > 0 ? average : null} />
       </aside>
 
       <Board
@@ -114,6 +124,11 @@ function handlePlayAgain(){
       />
 
       <aside className="flex w-95 flex-col gap-4">
+        <HowToPlayCard maxClicks={MAX_CLICKS} penalty={PENALTY} />
+        
+        <Leaderboard entries={leaderboard} />
+
+        
         <Countdown value={countdown} />
 
         <GameStats
@@ -134,6 +149,7 @@ function handlePlayAgain(){
         <Button onClick={handleRestart}>Restart</Button>
       </aside>
     </main>
+    </div>
     {gameOver && !submitted && (
       <NamePopup 
        average={average}
