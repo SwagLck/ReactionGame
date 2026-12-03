@@ -67,6 +67,7 @@ function addToLeaderboard(name, average){
 }
 
 function handleStart(){
+  handleRestart();
   startCountdown();
 }
 
@@ -75,9 +76,9 @@ function handleRestart(){
   setTimes([]);
   setMistakes(0);
   setSubmitted(false);
+  setPaused(false);
   setStarted(false);
   cancelCountdown();
-  setPaused(false);
 }
 
 function beginGame() {
@@ -198,7 +199,7 @@ function togglePause(){
        score={score}
        maxClicks={MAX_CLICKS}
        onSubmit={handleSubmit}
-       onRestart={handlePlayAgain}
+       onRestart={handleStart}
        onClose={() => setSubmitted(true)}
        />
     )}
@@ -209,7 +210,7 @@ function togglePause(){
         maxClicks={MAX_CLICKS}
         average={times.length > 0 ? average : null}
         onResume={handleResume}
-        onRestart={handlePlayAgain}
+        onRestart={handleStart}
         onExit={handleRestart}
       />
     )}
