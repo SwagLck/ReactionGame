@@ -1,5 +1,5 @@
 import Modal from './BaseModal';
-import Button from '../Buttons/Button';
+import Button from '../Buttons/BaseButton';
 import Badge from '../Badge/Badge';
 import KeyHint from '../KeyHint/KeyHint';
 

@@ -1,5 +1,5 @@
-import Card from '../Cards/Card';
-import Label from '../Label/Label';
+import Card from '../../atoms/Cards/Card';
+import Label from '../../atoms/Label/Label';
 
 export default function AttemptsCard({ attempts, best }) {
     return(

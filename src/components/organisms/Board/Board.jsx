@@ -1,5 +1,5 @@
-import Square from '../Squares/Square';
-import { SIZE } from '../../helpers/constants';
+import Square from '../../atoms/Squares/Square';
+import { SIZE } from '../../../helpers/constants';
 
 export default function Board({ litIndex, wrongIndex, onSquareClick }) {
     return (

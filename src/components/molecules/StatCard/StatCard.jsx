@@ -1,6 +1,6 @@
-import Card from '../Cards/Card';
-import Label from '../Label/Label';
-import Stat from '../Stat/Stat';
+import Card from '../../atoms/Cards/Card';
+import Label from '../../atoms/Label/Label';
+import Stat from '../../atoms/Stat/Stat';
 
 export default function StatCard({ label, value, unit='ms', highlight = false }) {
     const color = highlight ? 'text-accent-primary' : 'text-text-primary';

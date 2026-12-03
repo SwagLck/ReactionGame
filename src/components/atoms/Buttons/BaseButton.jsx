@@ -14,7 +14,7 @@ const sizes = {
   sm: 'h-[52px] px-6 gap-2 text-base rounded-lg',
 };
 
-export default function Button({
+export default function BaseButton({
   children,
   onClick,
   disabled,

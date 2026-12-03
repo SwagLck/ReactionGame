@@ -1,5 +1,5 @@
-import NameForm from '../NameForm/NameForm';
-import StatCard from '../StatCard/StatCard';
+import NameForm from '../../molecules/NameForm/NameForm';
+import StatCard from '../../molecules/StatCard/StatCard';
 
 export default function NamePopup({
   average,

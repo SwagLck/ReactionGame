@@ -1,6 +1,6 @@
-import Card from '../Cards/Card';
-import Label from '../Label/Label';
-import Badge from '../Badge/Badge';
+import Card from '../../atoms/Cards/Card';
+import Label from '../../atoms/Label/Label';
+import Badge from '../../atoms/Badge/Badge';
 
 export default function HowToPlayCard({ maxClicks, penalty }) {
     return (

@@ -1,4 +1,4 @@
-import Label from '../Label/Label';
+import Label from '../../atoms/Label/Label';
 
 export default function ProgressBar({ score, total, isRunning }) {
     const current = isRunning ? score + 1 : score;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import Button from '../Buttons/Button';
-import Input from '../Input/Input';
+import BaseButton from '../../atoms/Buttons/BaseButton';
+import Input from '../../atoms/Input/Input';
 
 export default function NameForm({ onSubmit, onRestart }) {
     const [playerName, setPlayerName] = useState('');
@@ -19,12 +19,12 @@ export default function NameForm({ onSubmit, onRestart }) {
                 placeholder="Tavo vardas"
             />
             <div className="flex gap-3">
-            <Button variant = "secondary" className="flex-1" onClick={onRestart}>
+            <BaseButton variant = "secondary" className="flex-1" onClick={onRestart}>
                 Žaisti dar kartą
-            </Button>
-            <Button variant = "primary" className="flex-1" onClick={handleSubmit}>
+            </BaseButton>
+            <BaseButton variant = "primary" className="flex-1" onClick={handleSubmit}>
                 Išsaugoti rezultatą
-            </Button>
+            </BaseButton>
             </div>
         </div>
         </>

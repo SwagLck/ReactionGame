@@ -11,19 +11,19 @@ import { getVisibleAttemps } from '../helpers/getVisibleAttempts';
 import { calculateWorst } from '../helpers/calculateWorst';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 
-import Button from '../components/Buttons/Button';
-import Countdown from '../components/Countdown/Countdown';
-import Leaderboard from '../components/Leaderboard/Leaderboard';
-import NamePopup from '../components/NamePopup/NamePopup';
-import Board from '../components/Board/Board';
-import Background from '../components/Background/Background';
-import LastTimeCard from '../components/LastTimeCard/LastTimeCard';
-import Header from '../components/Header/Header';
-import ProgressBar from '../components/ProgressBar/ProgressBar';
-import HowToPlayCard from '../components/HowToPlayCard/HowToPlayCard';
-import StatCard from '../components/StatCard/StatCard';
-import AttemptsCard from '../components/AttemptsCard/AttemptsCard';
-import PauseModal from '../components/Modal/PauseModal';
+import Button from '../components/atoms/Buttons/BaseButton';
+import Countdown from '../components/molecules/Countdown/Countdown';
+import Leaderboard from '../components/organisms/Leaderboard/Leaderboard';
+import NamePopup from '../components/organisms/NamePopup/NamePopup';
+import Board from '../components/organisms/Board/Board';
+import Background from '../components/atoms/Background/Background';
+import LastTimeCard from '../components/organisms/LastTimeCard/LastTimeCard';
+import Header from '../components/organisms/Header/Header';
+import ProgressBar from '../components/molecules/ProgressBar/ProgressBar';
+import HowToPlayCard from '../components/organisms/HowToPlayCard/HowToPlayCard';
+import StatCard from '../components/molecules/StatCard/StatCard';
+import AttemptsCard from '../components/organisms/AttemptsCard/AttemptsCard';
+import PauseModal from '../components/atoms/Modal/PauseModal';
 
 
 
@@ -115,10 +115,10 @@ function handleSubmit(name) {
   setSubmitted(true);
 }
 
-function handlePlayAgain(){
-  handleRestart();
-  startCountdown();
-}
+// function handlePlayAgain(){
+//   handleRestart();
+//   startCountdown();
+// }
 
 function handlePause(){
   if(!isRunning) return;

@@ -1,4 +1,4 @@
-import Logo from '../Logo/Logo';
+import Logo from '../../molecules/Logo/Logo';
 
 export default function Header({ children, right }) {
     return (
