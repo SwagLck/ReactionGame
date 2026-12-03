@@ -16,7 +16,7 @@ export default function NameForm({ onSubmit, onRestart }) {
             <Input 
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value)}
-                placeholder="Your name"
+                placeholder="Tavo vardas"
             />
             <div className="flex gap-3">
             <Button variant = "secondary" className="flex-1" onClick={onRestart}>

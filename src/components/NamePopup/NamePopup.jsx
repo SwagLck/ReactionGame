@@ -1,7 +1,11 @@
 import NameForm from '../NameForm/NameForm';
+import StatCard from '../StatCard/StatCard';
 
 export default function NamePopup({
   average,
+  best,
+  worst,
+  mistakes,
   score,
   maxClicks,
   onSubmit,
@@ -50,7 +54,13 @@ export default function NamePopup({
           <span className="ml-2 text-3xl font-semibold text-text-muted">ms</span>
         </p>
 
-        <div className="mt-10">
+        <div className="mt-8 grid grid-cols-3 gap-4">
+          <StatCard label="Geriausias" value={best} highlight />
+          <StatCard label="Lėčiausias" value={worst} />
+          <StatCard label="Klaidos" value={mistakes} unit="vnt." />
+        </div>
+
+        <div className="mt-8">
           <NameForm onSubmit={onSubmit} onRestart={onRestart} />
         </div>
       </div>

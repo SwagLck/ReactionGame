@@ -1,6 +1,8 @@
 const tones = {
-    primary: 'border-accent-primary bg-accent-primary-subtle text-accent-primary',
-    error: 'border-border-error bg-feedback-error-subtle text-feedback-error',
+  primary: 'border-accent-primary bg-accent-primary-subtle text-accent-primary',
+  error: 'border-border-error bg-feedback-error-subtle text-feedback-error',
+  info: 'border-accent-secondary bg-accent-secondary-subtle text-accent-secondary',
+  neutral: 'border-border-strong text-text-secondary',
 };
 
 export default function Badge({ children, tone = 'primary' }) {

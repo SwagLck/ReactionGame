@@ -1,6 +1,6 @@
 import Logo from '../Logo/Logo';
 
-export default function Header({ children }) {
+export default function Header({ children, right }) {
     return (
         <header className="grid grid-cols-3 items-center px-12 py-8">
             <Logo />
@@ -8,6 +8,8 @@ export default function Header({ children }) {
             <div className="justify-self-center">
                 {children}
             </div>
+
+            <div className="justify-self-end">{right}</div>
         </header>
     );
 }

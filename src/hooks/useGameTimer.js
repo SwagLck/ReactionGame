@@ -1,22 +1,12 @@
-import { useState, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
-export function useGameTimer(isRunning) {
-    const [elapsed, setElapsed] = useState(0);
+export function useGameTimer() {
     const startRef = useRef(Date.now());
-
-    useEffect(() => {
-        if (!isRunning) return;
-
-        const id = setInterval(() => {
-            setElapsed(Date.now() - startRef.current);
-        }, 1);
-
-        return () => clearInterval(id);
-    }, [isRunning]);
+    const pausedAtRef = useRef(null);
 
     function resetTimer() {
         startRef.current = Date.now();
-        setElapsed(0);
+        pausedAtRef.current = null;
     }
 
     function addPenalty(ms) {
@@ -27,5 +17,15 @@ export function useGameTimer(isRunning) {
         return Date.now() - startRef.current;
     }
 
-    return { elapsed, resetTimer, addPenalty, getReaction };
+    function pauseTimer() {
+        pausedAtRef.current = Date.now();
+    }
+
+    function resumeTimer() {
+        if (pausedAtRef.current === null) return;
+        startRef.current += Date.now() - pausedAtRef.current;
+        pausedAtRef.current = null;
+    }
+
+    return { resetTimer, addPenalty, getReaction, pauseTimer, resumeTimer };
 }
