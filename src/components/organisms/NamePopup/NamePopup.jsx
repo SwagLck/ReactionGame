@@ -1,5 +1,6 @@
 import NameForm from '../../molecules/NameForm/NameForm';
 import StatCard from '../../molecules/StatCard/StatCard';
+import { CloseIcon } from '../../atoms/Icons/Icons';
 
 export default function NamePopup({
   average,
@@ -31,16 +32,7 @@ export default function NamePopup({
             className="flex size-12 cursor-pointer items-center justify-center rounded-xl
              border border-border-subtle text-text-primary hover:bg-hover"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="size-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <CloseIcon />
           </button>
         </div>
 

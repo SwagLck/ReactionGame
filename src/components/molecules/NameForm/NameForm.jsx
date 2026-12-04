@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import BaseButton from '../../atoms/Buttons/BaseButton';
 import Input from '../../atoms/Input/Input';
+import { RefreshIcon, CheckIcon } from '../../atoms/Icons/Icons';
 
 export default function NameForm({ onSubmit, onRestart }) {
     const [playerName, setPlayerName] = useState('');
@@ -20,9 +21,11 @@ export default function NameForm({ onSubmit, onRestart }) {
             />
             <div className="flex gap-3">
             <BaseButton variant = "secondary" className="flex-1" onClick={onRestart}>
+                <RefreshIcon />
                 Žaisti dar kartą
             </BaseButton>
             <BaseButton variant = "primary" className="flex-1" onClick={handleSubmit}>
+                <CheckIcon />
                 Išsaugoti rezultatą
             </BaseButton>
             </div>

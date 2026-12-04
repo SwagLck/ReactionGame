@@ -1,4 +1,4 @@
-export function getVisibleAttemps(times, maxClicks, rows = 4) {
+export function getVisibleAttempts(times, maxClicks, rows = 4) {
     const start = Math.min(
         Math.max(0, times.length - (rows - 1)),
         Math.max(0, maxClicks - rows)

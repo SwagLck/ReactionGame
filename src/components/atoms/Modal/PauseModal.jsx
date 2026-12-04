@@ -3,6 +3,8 @@ import Button from '../Buttons/BaseButton';
 import Badge from '../Badge/Badge';
 import KeyHint from '../KeyHint/KeyHint';
 
+import { PlayIcon, ArrowLeftIcon } from '../../atoms/Icons/Icons';
+
 export default function PauseModal({
     score,
     maxClicks,
@@ -33,6 +35,7 @@ export default function PauseModal({
 
             <div className="flex w-full flex-col gap-4">
                 <Button className="w-full" onClick={onResume}>
+                    <PlayIcon className="h-45 w-3.75 text-text-primary" />
                     Tęsti
                 </Button>
                 <Button variant="secondary" className="w-full" onClick={onRestart}>
@@ -41,6 +44,7 @@ export default function PauseModal({
             </div>
 
             <Button variant="text" onClick={onExit}>
+                <ArrowLeftIcon />
                 Išeiti į pradžią
             </Button>
 
