@@ -22,12 +22,10 @@ export default function GamePage() {
       header={
         <Header
           right={
-            game.isRunning && (
               <Button variant="ghost" size="sm" onClick={game.restart}>
                 <CloseIcon />
                 Baigti
               </Button>
-            )
           }
         >
           <ProgressBar score={game.score} total={MAX_CLICKS} isRunning={game.isRunning} />
