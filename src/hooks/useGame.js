@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { TOTAL, MAX_CLICKS, PENALTY } from '../helpers/constants';
 import { pickNewTile } from '../helpers/pickNewTile';
 import { getGameStats } from '../helpers/getGameStats';
-import { useGameTimer } from './UseGameTimer';
+import { useGameTimer } from './useGameTimer';
 import { useCountdown } from './useCountdown';
 import { useEscapeKey } from './useEscapeKey';
 import { useLeaderboard } from './useLeaderboard';
