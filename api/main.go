@@ -2,13 +2,19 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
+	"net/http"
 	"os"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/labstack/echo/v4"
 
+	"reaction-game-api/internal/handler"
+	"reaction-game-api/internal/repository"
+	"reaction-game-api/internal/usecase"
 	"reaction-game-api/migrations"
 )
 
@@ -49,7 +55,22 @@ func run() error {
 		return fmt.Errorf("run migrations: %w", err)
 	}
 
-	slog.Info("database ready", "port", port)
+	scores := repository.NewScoreRepository(pool)
+	scoreHandler := &handler.ScoreHandler{
+		Validator: handler.NewValidator(),
+		ScoreUC:   &usecase.ScoreUseCase{Scores: scores, Now: now},
+	}
+
+	e := echo.New()
+	e.HTTPErrorHandler = handler.HTTPErrorHandler
+
+	e.POST("/v1/scores", scoreHandler.SubmitScore)
+
+	slog.Info("server started", "port", port)
+
+	if err := e.Start(":" + port); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return fmt.Errorf("start server: %w", err)
+	}
 
 	return nil
 }
