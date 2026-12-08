@@ -54,6 +54,12 @@ func fieldMessage(fe validator.FieldError) string {
 		return fmt.Sprintf("%s must be less than or equal to %s", field, lowerFirst(fe.Param()))
 	case "gtefield":
 		return fmt.Sprintf("%s must be greater than or equal to %s", field, lowerFirst(fe.Param()))
+	case "min":
+		return fmt.Sprintf("%s must be at least %s", field, fe.Param())
+	case "max":
+		return fmt.Sprintf("%s must be at most %s", field, fe.Param())
+	case "alpha":
+		return field + "must contain only letters a-z"
 	default:
 		return field + "is invalid"
 	}

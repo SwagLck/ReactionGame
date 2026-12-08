@@ -25,7 +25,7 @@ type ScoreResponse struct {
 	Best      int    `json:"best"`
 	Worst     int    `json:"worst"`
 	Mistakes  int    `json:"mistakes"`
-	CreatedAt string `json:"created_at"`
+	CreatedAt string `json:"createdAt"`
 }
 
 func NewScoreResponse(s domain.Score) ScoreResponse {
@@ -38,4 +38,36 @@ func NewScoreResponse(s domain.Score) ScoreResponse {
 		Mistakes:  s.Mistakes,
 		CreatedAt: s.CreatedAt,
 	}
+}
+
+const defaultTop = 10
+
+type LeaderboardFilter struct {
+	Top  int    `query:"top"  validate:"omitempty,min=1,max=50"`
+	User string `query:"user"  validate:"omitempty,alpha,min=1,max=20"`
+}
+
+func (f LeaderboardFilter) ToDomain() domain.LeaderboardFilter {
+	top := f.Top
+	if top == 0 {
+		top = defaultTop
+	}
+
+	return domain.LeaderboardFilter{
+		Top:  top,
+		User: f.User,
+	}
+}
+
+type LeaderboardResponse struct {
+	Scores []ScoreResponse `json:"scores"`
+}
+
+func NewLeaderboardResponse(scores []domain.Score) LeaderboardResponse {
+	items := make([]ScoreResponse, 0, len(scores))
+	for _, s := range scores {
+		items = append(items, NewScoreResponse(s))
+	}
+
+	return LeaderboardResponse{Scores: items}
 }

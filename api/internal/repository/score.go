@@ -38,7 +38,25 @@ func (r *ScoreRepository) CreateScore(ctx context.Context, score domain.Score) (
 }
 
 func (r *ScoreRepository) RetrieveScores(ctx context.Context, filter domain.LeaderboardFilter) ([]domain.Score, error) {
-	return nil, nil
+	rows, err := r.pool.Query(ctx, `
+	SELECT id, user_name, average, best, worst, mistakes, created_at
+	FROM scores
+	WHERE $1::text = '' OR user_name ILIKE '%' || $1::text || '%'
+	ORDER BY average ASC, created_at ASC, id ASC
+	LIMIT $2`,
+		filter.User, filter.Top,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("select scores: %w: %v", domain.ErrDatabase, err)
+	}
+
+	scores, err := pgx.CollectRows(rows, pgx.RowToStructByName[domain.Score])
+	if err != nil {
+		return nil, fmt.Errorf("read scores: %w: %v", domain.ErrDatabase, err)
+	}
+
+	return scores, nil
+
 }
 
 var _ domain.ScoreRepository = (*ScoreRepository)(nil)

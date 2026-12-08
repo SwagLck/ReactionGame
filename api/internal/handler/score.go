@@ -41,3 +41,24 @@ func (h *ScoreHandler) SubmitScore(c echo.Context) error {
 
 	return c.JSON(http.StatusCreated, dto.NewScoreResponse(saved))
 }
+
+// GetLeaderboard handles ET /v1/scores
+func (h *ScoreHandler) GetLeaderboard(c echo.Context) error {
+	var req dto.LeaderboardFilter
+	if err := c.Bind(&req); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "top must be a whole number")
+	}
+
+	req.User = strings.TrimSpace(req.User)
+
+	if err := h.Validator.Struct(req); err != nil {
+		return err
+	}
+
+	scores, err := h.ScoreUC.Leaderboard(c.Request().Context(), req.ToDomain())
+	if err != nil {
+		return err
+	}
+
+	return c.JSON(http.StatusOK, dto.NewLeaderboardResponse(scores))
+}

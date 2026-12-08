@@ -65,6 +65,7 @@ func run() error {
 	e.HTTPErrorHandler = handler.HTTPErrorHandler
 
 	e.POST("/v1/scores", scoreHandler.SubmitScore)
+	e.GET("/v1/scores", scoreHandler.GetLeaderboard)
 
 	slog.Info("server started", "port", port)
 

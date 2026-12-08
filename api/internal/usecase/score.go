@@ -22,3 +22,13 @@ func (uc *ScoreUseCase) Submit(ctx context.Context, score domain.Score) (domain.
 
 	return saved, nil
 }
+
+func (uc *ScoreUseCase) Leaderboard(ctx context.Context, filter domain.LeaderboardFilter) ([]domain.Score, error) {
+	scores, err := uc.Scores.RetrieveScores(ctx, filter)
+	if err != nil {
+		slog.Error("Leaderboard", "error", err)
+		return nil, err
+	}
+
+	return scores, nil
+}
