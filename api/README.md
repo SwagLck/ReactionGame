@@ -24,6 +24,9 @@ $env:DATABASE_URL="postgres://reaction:reaction@localhost:5432/reactiongame"
 
 The migrations run on startup, so an empty database gets its table automatically.
 
+API docs: http://localhost:3000/swagger/index.html
+(regenerate after changing handler comments: `swag init --parseInternal`)
+
 ## Environment variables
 
 | Variable | Required | Default | Meaning |
