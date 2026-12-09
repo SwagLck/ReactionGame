@@ -5,7 +5,7 @@ import "reaction-game-api/internal/domain"
 type SubmitScoreRequest struct {
 	Average  int `json:"average"  validate:"required,gt=0,lte=60000"`
 	Best     int `json:"best"     validate:"required,gt=0,lte=60000,ltefield=Average"`
-	Worst    int `json:"worst"    validate:"required,gt=0,ltefield=Worst,gtefield=Average"`
+	Worst    int `json:"worst"    validate:"required,gt=0,gtefield=best,gtefield=Average"`
 	Mistakes int `json:"mistakes" validate:"gte=0"`
 }
 

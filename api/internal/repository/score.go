@@ -58,5 +58,3 @@ func (r *ScoreRepository) RetrieveScores(ctx context.Context, filter domain.Lead
 	return scores, nil
 
 }
-
-var _ domain.ScoreRepository = (*ScoreRepository)(nil)

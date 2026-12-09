@@ -1,5 +1,22 @@
+const REQUEST_TIMEOUT_MS = 30000;
+
+async function request(url, options = {}) {
+    try {
+        return await fetch(url, {
+            ...options,
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+    } catch (err) {
+        if (err.name === 'TimeoutError') {
+            throw new Error('Serveris neatsake per 30 sekundziu');
+        }
+        throw new Error('Nepavyko prisijungti prie serverio');
+    }
+}
+
+
 export async function fetchLeaderboard(top = 3) {
-    const response = await fetch(`/v1/scores?top=${top}`);
+    const response = await request(`/v1/scores?top=${top}`);
 
     if(!response.ok) {
         throw new Error('Nepavyko gauti lyderiu lenteles');
@@ -10,7 +27,7 @@ export async function fetchLeaderboard(top = 3) {
 }
 
 export async function submitScore(name, { average, best, worst, mistakes }) {
-    const response = await fetch('/v1/scores', {
+    const response = await request('/v1/scores', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

@@ -3,7 +3,7 @@ import BaseButton from '../../atoms/Buttons/BaseButton';
 import HowToPlayCard from '../HowToPlayCard/HowToPlayCard';
 import Leaderboard from '../Leaderboard/Leaderboard';
 
-export default function InfoPanel({ canStart, onStart, leaderboard }) {
+export default function InfoPanel({ canStart, onStart, leaderboard, leaderboardLoading, leaderboardError }) {
   return (
     <aside className="relative flex w-95 flex-col gap-4">
       {canStart && (
@@ -13,7 +13,11 @@ export default function InfoPanel({ canStart, onStart, leaderboard }) {
       )}
 
       <HowToPlayCard maxClicks={MAX_CLICKS} penalty={PENALTY} />
-      <Leaderboard entries={leaderboard} />
+      <Leaderboard 
+        entries={leaderboard}
+        loading={leaderboardLoading}
+        error={leaderboardError}
+      />
     </aside>
   );
 }

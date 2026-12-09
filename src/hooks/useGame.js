@@ -28,7 +28,7 @@ export function useGame() {
   const averageOrNull = times.length > 0 ? average : null;
   const noticeTimeout = useRef(null);
 
-  const { leaderboard, reload } = useLeaderboard();
+  const { leaderboard, loading: leaderboardLoading, error: leaderboardError, reload } = useLeaderboard();
   const { resetTimer, addPenalty, getReaction, pauseTimer, resumeTimer } = useGameTimer();
   const { countdown, startCountdown, cancelCountdown } = useCountdown(beginGame);
   useEscapeKey(togglePause);
@@ -128,7 +128,7 @@ export function useGame() {
     
     // statistika
     average, averageOrNull, lastTime, delta, best, worst, attempts,
-    leaderboard,
+    leaderboard, leaderboardLoading, leaderboardError,
 
     // veiksmai
     start, restart, clickSquare, submit, closeResult, resume,

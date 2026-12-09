@@ -62,6 +62,8 @@ export default function GamePage() {
           canStart={game.canStart}
           onStart={game.start}
           leaderboard={game.leaderboard}
+          leaderboardLoading={game.leaderboardLoading}
+          leadrboardError={game.leaderboardError}
         />
       }
       footer={<Footer penalty={PENALTY} />}
