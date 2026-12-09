@@ -3,10 +3,10 @@ package dto
 import "reaction-game-api/internal/domain"
 
 type SubmitScoreRequest struct {
-	Average  int `json:"average"  validate:"required,gt=0,lte=60000"`
-	Best     int `json:"best"     validate:"required,gt=0,lte=60000,ltefield=Average"`
-	Worst    int `json:"worst"    validate:"required,gt=0,gtefield=best,gtefield=Average"`
-	Mistakes int `json:"mistakes" validate:"gte=0"`
+	Average  int `json:"average"  validate:"required,gt=0,lte=60000" example:"506" minimum:"1" maximum:"60000"`
+	Best     int `json:"best"     validate:"required,gt=0,lte=60000,ltefield=Average" example:"455" minimum:"1" maximum:"60000"`
+	Worst    int `json:"worst"    validate:"required,gt=0,lte=60000,gtefield=Average" example:"601" minimum:"1" maximum:"60000"`
+	Mistakes int `json:"mistakes" validate:"gte=0" example:"2" minimum:"0"`
 }
 
 func (r SubmitScoreRequest) ToDomain() domain.Score {
@@ -70,4 +70,8 @@ func NewLeaderboardResponse(scores []domain.Score) LeaderboardResponse {
 	}
 
 	return LeaderboardResponse{Scores: items}
+}
+
+type ErrorResponse struct {
+	Error string `json:"error" example:"best must be less than or equal to average"`
 }

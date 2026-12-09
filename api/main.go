@@ -11,13 +11,20 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/labstack/echo/v4"
+	echoSwagger "github.com/swaggo/echo-swagger"
 
+	_ "reaction-game-api/docs"
 	"reaction-game-api/internal/handler"
 	"reaction-game-api/internal/repository"
 	"reaction-game-api/internal/usecase"
 	"reaction-game-api/migrations"
 )
 
+// @title        ReactionGame API
+// @version      1.0
+// @description  Saves finished games and serves the leaderboard.
+// @host         localhost:3000
+// @BasePath     /
 func main() {
 	if err := run(); err != nil {
 		slog.Error("startup failed", "error", err)
@@ -66,6 +73,7 @@ func run() error {
 
 	e.POST("/v1/scores", scoreHandler.SubmitScore)
 	e.GET("/v1/scores", scoreHandler.GetLeaderboard)
+	e.GET("/swagger/*", echoSwagger.WrapHandler)
 
 	slog.Info("server started", "port", port)
 

@@ -1,0 +1,138 @@
+basePath: /
+definitions:
+  dto.ErrorResponse:
+    properties:
+      error:
+        example: best must be less than or equal to average
+        type: string
+    type: object
+  dto.LeaderboardResponse:
+    properties:
+      scores:
+        items:
+          $ref: '#/definitions/dto.ScoreResponse'
+        type: array
+    type: object
+  dto.ScoreResponse:
+    properties:
+      average:
+        type: integer
+      best:
+        type: integer
+      createdAt:
+        type: string
+      id:
+        type: integer
+      mistakes:
+        type: integer
+      name:
+        type: string
+      worst:
+        type: integer
+    type: object
+  dto.SubmitScoreRequest:
+    properties:
+      average:
+        example: 506
+        maximum: 60000
+        minimum: 1
+        type: integer
+      best:
+        example: 455
+        maximum: 60000
+        minimum: 1
+        type: integer
+      mistakes:
+        example: 2
+        minimum: 0
+        type: integer
+      worst:
+        example: 601
+        maximum: 60000
+        minimum: 1
+        type: integer
+    required:
+    - average
+    - best
+    - worst
+    type: object
+host: localhost:3000
+info:
+  contact: {}
+  description: Saves finished games and serves the leaderboard.
+  title: ReactionGame API
+  version: "1.0"
+paths:
+  /v1/scores:
+    get:
+      description: Returns the best scores, fastest average first. Equal averages
+        are ordered by the earlier score.
+      parameters:
+      - default: 10
+        description: How many scores to return (1-50)
+        in: query
+        maximum: 50
+        minimum: 1
+        name: top
+        type: integer
+      - description: Part of a player name, case-insensitive, letters a-z
+        in: query
+        maxLength: 20
+        name: user
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LeaderboardResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Leaderboard
+      tags:
+      - scores
+    post:
+      consumes:
+      - application/json
+      description: 'Stores the final values of a game. The player name comes from
+        the X-User-Name header, the server sets createdAt. Checks run in this order:
+        header, body, save.'
+      parameters:
+      - description: Player name, 1-20 letters a-z
+        in: header
+        maxLength: 20
+        name: X-User-Name
+        required: true
+        type: string
+      - description: Final values in whole milliseconds
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SubmitScoreRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ScoreResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Save a finished game
+      tags:
+      - scores
+swagger: "2.0"

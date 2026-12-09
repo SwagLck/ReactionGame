@@ -4,6 +4,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"reaction-game-api/internal/handler/dto"
 
 	"github.com/go-playground/validator/v10"
 	"github.com/labstack/echo/v4"
@@ -38,7 +39,7 @@ func HTTPErrorHandler(err error, c echo.Context) {
 		slog.Error("unexpected error", "error", err)
 	}
 
-	if err := c.JSON(code, map[string]string{"error": message}); err != nil {
+	if err := c.JSON(code, dto.ErrorResponse{Error: message}); err != nil {
 		slog.Error("write error response", "error", err)
 	}
 }
