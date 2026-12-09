@@ -1,15 +1,24 @@
-import { useState } from 'react';
-import { INITIAL_LEADERBOARD } from '../helpers/constants';
+import { useEffect, useState } from 'react';
+import { fetchLeaderboard } from '../api/scoresApi';
+
 
 export function useLeaderboard() {
-    const [leaderboard, setLeaderboard] = useState(INITIAL_LEADERBOARD);
+    const [leaderboard, setLeaderboard] = useState([]);
+    const [error, setError] = useState(null);
 
-    function addEntry(name, average) {
-        setLeaderboard((prev) => 
-        [...prev, { name, average }]
-            .sort((a, b) => a.average - b.average)
-        .slice(0, 3)
-        );
+    async function reload() {
+        try{
+            const scores = await fetchLeaderboard(3);
+            setLeaderboard(scores);
+            setError(null);
+        } catch (err) {
+            setError(err.message);
+        }
     }
-    return {leaderboard, addEntry};
+
+    useEffect(() => {
+        reload();
+    }, []);
+
+    return { leaderboard, error, reload };
 }

@@ -1,0 +1,29 @@
+export async function fetchLeaderboard(top = 3) {
+    const response = await fetch(`/v1/scores?top=${top}`);
+
+    if(!response.ok) {
+        throw new Error('Nepavyko gauti lyderiu lenteles');
+    }
+
+    const data = await response.json();
+    return data.scores;
+}
+
+export async function submitScore(name, { average, best, worst, mistakes }) {
+    const response = await fetch('/v1/scores', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-User-Name': name,
+        },
+        body: JSON.stringify({ average, best, worst, mistakes }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if(!response.ok){
+        throw new Error(data.error ?? 'Nepavyko uzkrauti rezultato');
+    }
+
+    return data;
+}

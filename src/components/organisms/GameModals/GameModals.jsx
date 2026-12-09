@@ -2,10 +2,11 @@ import { MAX_CLICKS } from '../../../helpers/constants';
 import NamePopup from '../NamePopup/NamePopup';
 import PauseModal from '../../atoms/Modal/PauseModal';
 
+
 export default function GameModals({
   showResult, paused,
   score, mistakes, average, averageOrNull, best, worst,
-  onSubmit, onClose, onStart, onResume, onRestart,
+  onSubmit, onClose, onStart, onResume, onRestart, submitError
 }) {
   return (
     <>
@@ -20,6 +21,7 @@ export default function GameModals({
           onSubmit={onSubmit}
           onRestart={onStart}
           onClose={onClose}
+          error={submitError}
         />
       )}
 

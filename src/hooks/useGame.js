@@ -7,6 +7,7 @@ import { useGameTimer } from './useGameTimer';
 import { useCountdown } from './useCountdown';
 import { useEscapeKey } from './useEscapeKey';
 import { useLeaderboard } from './useLeaderboard';
+import { submitScore } from '../api/scoresApi';
 
 export function useGame() {
   const [activeIndex, setActiveIndex] = useState(Math.floor(Math.random() * TOTAL));
@@ -18,6 +19,7 @@ export function useGame() {
   const [mistakes, setMistakes] = useState(0);
   const [paused, setPaused] = useState(false);
   const [wrongNotice, setWrongNotice] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
 
   const gameOver = score >= MAX_CLICKS;
   const isRunning = started && !gameOver;
@@ -26,7 +28,7 @@ export function useGame() {
   const averageOrNull = times.length > 0 ? average : null;
   const noticeTimeout = useRef(null);
 
-  const { leaderboard, addEntry } = useLeaderboard();
+  const { leaderboard, reload } = useLeaderboard();
   const { resetTimer, addPenalty, getReaction, pauseTimer, resumeTimer } = useGameTimer();
   const { countdown, startCountdown, cancelCountdown } = useCountdown(beginGame);
   useEscapeKey(togglePause);
@@ -46,6 +48,7 @@ export function useGame() {
     setMistakes(0);
     setSubmitted(false);
     setPaused(false);
+    setSubmitError(null);
     setStarted(false);
     cancelCountdown();
     setWrongNotice(false);
@@ -88,12 +91,24 @@ export function useGame() {
     resetTimer();
   }
 
-  function submit(name) {
-    addEntry(name, average);
-    setSubmitted(true);
+  async function submit(name) {
+    try {
+      await submitScore(name, {
+        average: Math.round(average),
+        best,
+        worst,
+        mistakes,
+      });
+      setSubmitError(null);
+      setSubmitted(true);
+      reload();
+    } catch (err) {
+      setSubmitError(err.message);
+    }
   }
 
   function closeResult() {
+    setSubmitError(null);
     setSubmitted(true);
   }
 
@@ -108,7 +123,7 @@ export function useGame() {
 
   return {
     // vaizdui
-    litIndex, wrongIndex, wrongNotice, countdown,
+    litIndex, wrongIndex, wrongNotice, countdown, submitError,
     score, mistakes, isRunning, canStart, showResult, paused,
     
     // statistika

@@ -1,6 +1,6 @@
 export const SIZE = 12;
 export const TOTAL = SIZE * SIZE;
-export const MAX_CLICKS = 10;
+export const MAX_CLICKS = 3;
 export const PENALTY = 100;
 
 export const INITIAL_LEADERBOARD = [
